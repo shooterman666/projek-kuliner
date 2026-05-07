@@ -1,0 +1,47 @@
+erDiagram
+    USERS ||--o{ PLACES : "manages"
+    USERS ||--o{ REVIEWS : "writes"
+    CATEGORIES ||--o{ PLACES : "labels"
+    PLACES ||--o{ REVIEWS : "receives"
+    PLACES ||--o{ PLACE_TAGS : "includes"
+    TAGS ||--o{ PLACE_TAGS : "tags"
+
+    USERS {
+        int id PK
+        string nama
+        string email
+        string password
+        string role
+    }
+    CATEGORIES {
+        int id PK
+        string nama
+    }
+    TAGS {
+        int id PK
+        string nama
+    }
+    PLACES {
+        int id PK
+        int user_id FK
+        int category_id FK
+        string nama
+        string alamat
+        string deskripsi
+        decimal lat
+        decimal lng
+        string foto
+        string status
+    }
+    PLACE_TAGS {
+        int place_id FK
+        int tag_id FK
+    }
+    REVIEWS {
+        int id PK
+        int place_id FK
+        int user_id FK
+        int rating
+        string review_text
+        datetime created_at
+    }
