@@ -70,9 +70,7 @@ class Admin extends BaseController
         $foto = $this->request->getFile('foto');
         if ($foto && $foto->isValid() && !$foto->hasMoved()) {
             $namaFoto = $foto->getRandomName();
-            \Config\Services::image()->withFile($foto)
-                ->resize(800, 800, true, 'width')
-                ->save(FCPATH . 'uploads/' . $namaFoto);
+            $foto->move(FCPATH . 'uploads/places', $namaFoto);
             $dataPlace['foto'] = $namaFoto;
         }
 
